@@ -4,7 +4,6 @@ import {
   InputProps,
   useInputBase,
 } from '../../components/InputBase';
-import './style.css';
 
 export const Page2Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
   const {
@@ -37,31 +36,35 @@ export const Page2Input = forwardRef<HTMLInputElement, InputProps>((props, ref) 
   const labelActive = isFocused || hasValue;
 
   const wrapperClassName = composeClassNames(
-    'page2-input',
-    `page2-input--${status}`,
-    disabled && 'is-disabled',
-    labelActive && 'is-active',
+    'ri-page2',
+    `ri-page2--${status}`,
+    disabled && 'ri-page2--disabled',
+    isFocused && 'ri-page2--focused',
     className
   );
 
   return (
-    <label className={wrapperClassName} style={style}>
-      <span className="page2-input__label">{label ?? rest.placeholder ?? 'Label'}</span>
-      <div className="page2-input__field">
-        {prefixIcon && <span className="page2-input__icon">{prefixIcon}</span>}
-        <input
-          {...rest}
-          ref={ref}
-          className="page2-input__control"
-          disabled={disabled}
-          value={currentValue}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-          onChange={handleChange}
-        />
-        {suffixIcon && <span className="page2-input__icon">{suffixIcon}</span>}
+    <div className={wrapperClassName} style={style}>
+      <div className="ri-page2__field">
+        {prefixIcon && <span className="ri-page2__icon">{prefixIcon}</span>}
+        <div className="ri-page2__input-shell">
+          <label className={composeClassNames('ri-page2__floating-label', labelActive && 'ri-page2__floating-label--active')}>
+            {label ?? rest.placeholder ?? 'Label'}
+          </label>
+          <input
+            {...rest}
+            ref={ref}
+            className="ri-page2__input"
+            disabled={disabled}
+            value={currentValue}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+            onChange={handleChange}
+          />
+        </div>
+        {suffixIcon && <span className="ri-page2__icon">{suffixIcon}</span>}
       </div>
-    </label>
+    </div>
   );
 });
 

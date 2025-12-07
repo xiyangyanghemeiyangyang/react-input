@@ -4,7 +4,6 @@ import {
   InputProps,
   useInputBase,
 } from '../../components/InputBase';
-import './style.css';
 
 export const Page1Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
   const {
@@ -33,27 +32,29 @@ export const Page1Input = forwardRef<HTMLInputElement, InputProps>((props, ref) 
     });
 
   const wrapperClassName = composeClassNames(
-    'page1-input',
-    `page1-input--${status}`,
-    disabled && 'is-disabled',
-    isFocused && 'is-focused',
+    'ri-page1',
+    `ri-page1--${status}`,
+    disabled && 'ri-page1--disabled',
+    isFocused && 'ri-page1--focused',
     className
   );
 
   return (
     <div className={wrapperClassName} style={style}>
-      {prefixIcon && <span className="page1-input__icon">{prefixIcon}</span>}
-      <input
-        {...rest}
-        ref={ref}
-        className="page1-input__control"
-        disabled={disabled}
-        value={currentValue}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        onChange={handleChange}
-      />
-      {suffixIcon && <span className="page1-input__icon">{suffixIcon}</span>}
+      <div className="ri-page1__control">
+        {prefixIcon && <span className="ri-page1__icon ri-page1__icon--prefix">{prefixIcon}</span>}
+        <input
+          {...rest}
+          ref={ref}
+          className="ri-page1__input"
+          disabled={disabled}
+          value={currentValue}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+          onChange={handleChange}
+        />
+        {suffixIcon && <span className="ri-page1__icon ri-page1__icon--suffix">{suffixIcon}</span>}
+      </div>
     </div>
   );
 });

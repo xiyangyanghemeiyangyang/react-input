@@ -1,16 +1,25 @@
 {
   "name": "react-input-styles",
-  "version": "0.1.2",
+  "version": "0.1.5",
   "description": "Opinionated React input components with multiple ready-to-use visual styles.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
+  "style": "dist/index.css",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./styles.css": "./dist/index.css"
+  },
   "files": [
     "dist"
   ],
   "scripts": {
-    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
-    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup --watch",
+    "build": "tsup",
     "lint": "tsc --noEmit"
   },
   "keywords": [
@@ -34,8 +43,7 @@
     "typescript": "^5.3.0"
   },
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "dist/index.css"
   ]
-  
 }
-

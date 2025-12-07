@@ -42,8 +42,12 @@ npm run lint   # 类型检查
 
 ## 使用方式
 
+**重要：需要手动导入样式文件！**
+
 ```tsx
 import { Page1Input, Page2Input } from 'react-input-styles';
+// 导入样式（必须）
+import 'react-input-styles/styles.css';
 
 export function Demo() {
   return (
