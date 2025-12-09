@@ -29,32 +29,27 @@ src/
 ## 安装依赖
 
 ```bash
-npm install
+npm install react-input-styles
 ```
 
-## 开发 & 构建
 
-```bash
-npm run dev    # tsup watch 模式
-npm run build  # 生成 dist（cjs + esm + d.ts）
-npm run lint   # 类型检查
-```
-
-## 使用方式
 
 **重要：需要手动导入样式文件！**
-
-```tsx
-import { Page1Input, Page2Input } from 'react-input-styles';
-// 导入样式（必须）
 import 'react-input-styles/styles.css';
 
-export function Demo() {
+
+```tsx
+import { Page1Input, Page2Input , Page3Input  ,Page4Input} from 'react-input-styles';
+import 'react-input-styles/styles.css';
+
+export default function Demo() {
   return (
-    <div>
-      <Page1Input placeholder="请输入用户名" status="success" />
-      <Page2Input label="邮箱" status="error" />
-    </div>
+    <>
+      <Page1Input placeholder="请输入用户名" />
+      <Page2Input status="error" placeholder="error" label="Error" />
+      <Page3Input status="success" placeholder="success" />
+      <Page4Input status="warning" placeholder="warning" />
+    </>
   );
 }
 ```
@@ -67,7 +62,4 @@ export function Demo() {
 - `label`, `className`, `containerClassName` 等
 - 与原生 `<input />` 一样的其余属性（例如 `type="password"`）
 
-## 发布
-
-构建完成后即可通过 `npm publish --access public` 发布。也欢迎在现有样式的基础上继续扩展更多 `pageX` 输入风格。
 
